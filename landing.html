@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maderería Santa Isabel — Madera de calidad para cada proyecto</title>
+<style>
+  :root{
+    --ink:#241a12;
+    --paper:#ffffff;
+    --mist:#f7f3ec;
+    --amber:#f7931e;
+    --amber-soft:#ffd9a3;
+    --amber-dark:#e8600d;
+    --line:#e9e0d2;
+    --muted:#7a6d5c;
+    --radius:20px;
+    --oak:#a9713c;
+    --pine:#c99a5b;
+    --walnut:#5a3a24;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    color:var(--ink);
+    background:var(--paper);
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  a{text-decoration:none; color:inherit;}
+  ul{list-style:none;}
+  img{max-width:100%; display:block;}
+  button{font-family:inherit; cursor:pointer; border:none;}
+  .wrap{max-width:1240px; margin:0 auto; padding:0 32px;}
+
+  /* ---------- NAV ---------- */
+  header.nav{
+    position:sticky; top:0; z-index:50;
+    background:rgba(255,255,255,.88);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid transparent;
+    transition:border-color .3s ease, box-shadow .3s ease;
+  }
+  header.nav.scrolled{border-color:var(--line); box-shadow:0 2px 20px rgba(0,0,0,.03);}
+  .nav-inner{display:flex; align-items:center; justify-content:space-between; padding:20px 32px; max-width:1240px; margin:0 auto;}
+  .logo{display:flex; align-items:center; gap:8px; font-weight:700; font-size:19px; letter-spacing:-.02em;}
+  .logo-mark{width:80px; height:80px; display:inline-flex;}
+  .nav-links{display:flex; gap:36px; font-size:14.5px; font-weight:500; color:#4a3f30;}
+  .nav-links a{position:relative; transition:color .2s;}
+  .nav-links a:hover{color:var(--ink);}
+  .nav-links a::after{content:"";position:absolute;left:0;bottom:-6px;width:0;height:2px;background:var(--ink);transition:width .25s ease;}
+  .nav-links a:hover::after{width:100%;}
+  .btn{
+    display:inline-flex; align-items:center; gap:8px;
+    padding:11px 22px; border-radius:999px; font-size:14px; font-weight:600;
+    transition:transform .2s ease, box-shadow .2s ease, background .2s ease;
+  }
+  .btn-dark{background:var(--ink); color:#fff;}
+  .btn-dark:hover{transform:translateY(-2px); box-shadow:0 10px 24px rgba(36,26,18,.25);}
+  .btn-lime{background:var(--amber); color:#fff;}
+  .btn-lime:hover{transform:translateY(-2px); box-shadow:0 10px 24px rgba(247,147,30,.45);}
+  .btn-outline{border:1px solid var(--ink); background:transparent;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    padding:64px 32px 0;
+    background:
+      radial-gradient(60% 55% at 78% 18%, var(--amber-soft) 0%, rgba(255,217,163,.35) 45%, rgba(255,255,255,0) 75%),
+      #ffffff;
+    overflow:hidden;
+    border-radius:0 0 40px 40px;
+  }
+  .hero-inner{max-width:1240px; margin:0 auto; position:relative; z-index:2;}
+  .hero-grid{display:grid; grid-template-columns:1fr 1fr; gap:40px; align-items:center;}
+  .hero-copy{text-align:left;}
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    border:1px solid var(--line); border-radius:999px;
+    padding:7px 16px; font-size:13px; font-weight:600; color:#4a3f30;
+    background:#fff; margin-bottom:28px;
+    animation:fadeUp .7s ease both;
+  }
+  .eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--amber);box-shadow:0 0 0 3px rgba(247,147,30,.3);}
+  h1.hero-title{
+    font-size:clamp(36px, 6vw, 68px);
+    line-height:1.06;
+    letter-spacing:-.03em;
+    font-weight:700;
+    animation:fadeUp .8s ease .05s both;
+  }
+  h1.hero-title .accent{
+    background:linear-gradient(90deg,var(--amber-dark),var(--amber) 60%,var(--amber-soft));
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .hero-stage{
+    position:relative;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .hero-photo{
+    max-width:100%; width:100%; height:auto;
+    border-radius:28px;
+    animation:fadeUp .9s ease .15s both, floatY 6s ease-in-out infinite;
+    filter:drop-shadow(0 30px 50px rgba(60,40,20,.25));
+  }
+  .phone-dots{display:flex; gap:6px; margin-bottom:14px;}
+  .phone-dots span{width:9px;height:9px;border-radius:50%;}
+  .phone-dots span:nth-child(1){background:#e07a5f;}
+  .phone-dots span:nth-child(2){background:#f2b134;}
+  .phone-dots span:nth-child(3){background:#7c9070;}
+  .trust-row{
+    display:flex; align-items:center; justify-content:flex-start; gap:12px;
+    margin-top:26px; font-size:13px; color:var(--muted);
+    animation:fadeUp 1s ease .3s both;
+  }
+  .avatars{display:flex;}
+  .avatars .av{width:30px;height:30px;border-radius:50%; border:2px solid #fff; margin-left:-8px; background:#ddd; background-size:cover; background-position:center;}
+  .avatars .av:first-child{margin-left:0;}
+
+  @keyframes fadeUp{from{opacity:0; transform:translateY(18px);} to{opacity:1; transform:translateY(0);}}
+  @keyframes floatY{0%,100%{transform:translateY(0);}50%{transform:translateY(-10px);}}
+  @keyframes cardFloat{0%,100%{transform:rotate(11deg) translateY(0);}50%{transform:rotate(9deg) translateY(-12px);}}
+
+  /* ---------- SECTION: catálogo ---------- */
+  section{padding:120px 0;}
+  .section-head{display:flex; justify-content:space-between; align-items:flex-end; gap:40px; margin-bottom:56px;}
+  .section-head h2{font-size:clamp(28px,3.6vw,42px); letter-spacing:-.02em; line-height:1.15; max-width:520px;}
+  .section-head h2 .glyph{
+    display:inline-flex; align-items:center; justify-content:center;
+    width:.85em; height:.85em; border-radius:50%; background:var(--amber); margin:0 2px; vertical-align:-.08em;
+  }
+  .section-head p{max-width:340px; color:var(--muted); font-size:15px; line-height:1.6;}
+
+  .feature-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:20px;}
+  .fcard{
+    background:var(--mist); border:1px solid var(--line); border-radius:var(--radius);
+    padding:22px; min-height:230px; display:flex; flex-direction:column;
+    transition:transform .3s ease, box-shadow .3s ease;
+  }
+  .fcard:hover{transform:translateY(-6px); box-shadow:0 20px 40px -18px rgba(60,40,20,.18);}
+  .fcard.dark{background:var(--ink); color:#fff;}
+  .fcard h3{font-size:16px; font-weight:600; margin-bottom:6px; letter-spacing:-.01em;}
+  .fcard .link{font-size:12px; color:var(--muted); margin-bottom:auto;}
+  .fcard.dark .link{color:#c9bda9;}
+  .fcard p{font-size:12.5px; color:var(--muted); line-height:1.55; margin-top:14px;}
+  .fcard-icon{
+    width:46px;height:46px;border-radius:50%; background:var(--ink); color:#fff;
+    display:flex; align-items:center; justify-content:center; margin-top:16px; font-size:18px;
+  }
+  .fcard.dark .fcard-icon{background:var(--amber); color:#fff;}
+  .stack-mini{display:flex; flex-direction:column; gap:8px;}
+  .mini-pill{
+    background:#fff; border:1px solid var(--line); border-radius:10px; padding:10px 12px;
+    font-size:12px; font-weight:500; display:flex; justify-content:space-between; align-items:center;
+  }
+  .mini-pill .num{background:var(--ink); color:#fff; font-family:'Courier New',monospace; font-size:10.5px; padding:2px 6px; border-radius:6px;}
+
+  /* ---------- SECTION: control de pedido ---------- */
+  .control-section{background:var(--mist); border-radius:40px; margin:0 32px; padding:100px 60px;}
+  .control-grid{display:grid; grid-template-columns:1.1fr 1fr; gap:60px; align-items:center;}
+  .control-copy h2{font-size:clamp(30px,4vw,44px); letter-spacing:-.02em; margin-bottom:16px; line-height:1.1;}
+  .control-copy p{color:var(--muted); font-size:15px; line-height:1.7; max-width:420px; margin-bottom:24px;}
+  .check-list{display:flex; flex-direction:column; gap:10px; margin-bottom:32px;}
+  .check-list li{display:flex; align-items:center; gap:10px; font-size:14.5px; font-weight:500;}
+  .check-list .tick{
+    width:20px;height:20px;border-radius:50%; background:var(--amber);
+    display:flex; align-items:center; justify-content:center; font-size:11px; flex-shrink:0; color:#fff;
+  }
+  .card-stack{position:relative; height:320px;}
+  .stack-card{
+    position:absolute; width:280px; height:170px; border-radius:14px; padding:18px;
+    color:#fff; box-shadow:0 30px 60px -20px rgba(40,25,10,.35);
+    display:flex; flex-direction:column; justify-content:space-between;
+    font-family:'Courier New',monospace;
+  }
+  .stack-card .brand{font-family:"Inter",sans-serif; font-weight:700; font-size:14px; text-shadow:0 1px 2px rgba(0,0,0,.35);}
+  .stack-card .num{font-size:14px; letter-spacing:.5px; text-shadow:0 1px 2px rgba(0,0,0,.35);}
+  .stack-card .foot{display:flex; justify-content:space-between; font-size:9.5px; text-transform:uppercase; font-family:"Inter",sans-serif; color:rgba(255,255,255,.85); text-shadow:0 1px 2px rgba(0,0,0,.3);}
+  /* Pino */
+  .sc1{
+    top:0; left:0; transform:rotate(-8deg); z-index:1;
+    background-image:
+      repeating-linear-gradient(90deg, rgba(120,80,30,.18) 0px, rgba(120,80,30,.18) 1px, transparent 1px, transparent 8px),
+      linear-gradient(120deg, #e3bd7c 0%, #cc9b52 60%, #dcae6c 100%);
+  }
+  /* Nogal (oscura) */
+  .sc2{
+    top:60px; left:60px; transform:rotate(2deg); z-index:2;
+    background-image:
+      repeating-linear-gradient(88deg, rgba(0,0,0,.15) 0px, rgba(0,0,0,.15) 1px, transparent 1px, transparent 7px),
+      linear-gradient(120deg, #4a2e1a 0%, #2e1c10 55%, #3d2515 100%);
+  }
+  /* Roble rojizo */
+  .sc3{
+    top:120px; left:120px; transform:rotate(12deg); z-index:3;
+    background-image:
+      repeating-linear-gradient(92deg, rgba(0,0,0,.12) 0px, rgba(0,0,0,.12) 1px, transparent 1px, transparent 9px),
+      linear-gradient(120deg, #a9713c 0%, #7d4a26 55%, #96602f 100%);
+  }
+
+  /* ---------- SECTION: cotiza compara construye ---------- */
+  .tsg{text-align:center;}
+  .tsg h2{font-size:clamp(26px,3.4vw,38px); letter-spacing:-.02em; margin-bottom:10px;}
+  .tsg > p{color:var(--muted); max-width:440px; margin:0 auto 56px; font-size:15px; line-height:1.6;}
+  .tsg-grid{display:grid; grid-template-columns:1fr 1.4fr 1fr; gap:20px; text-align:left;}
+  .panel{background:var(--mist); border:1px solid var(--line); border-radius:var(--radius); padding:22px;}
+  .panel h4{font-size:13px; font-weight:700; margin-bottom:16px;}
+  .row-flags{display:flex; flex-wrap:wrap; gap:10px; margin-bottom:6px;}
+  .flag{
+    width:34px;height:34px;border-radius:50%; display:flex; align-items:center; justify-content:center;
+    font-size:14px; background:#fff; border:1px solid var(--line); font-weight:700; color:var(--ink);
+  }
+  .flag.plus{border-style:dashed; color:var(--muted);}
+  .center-panel{background:#fff; box-shadow:0 30px 60px -30px rgba(60,40,20,.15);}
+  .amt-big{font-size:26px; font-weight:700; letter-spacing:-.01em; margin-bottom:14px;}
+  .mini-charts{display:grid; grid-template-columns:1fr 1fr; gap:12px;}
+  .mini-chart-box{background:var(--mist); border-radius:12px; padding:12px;}
+  .mini-chart-box span{font-size:11px; color:var(--muted); display:block; margin-bottom:6px;}
+  .donut{
+    width:44px;height:44px;border-radius:50%;
+    background:conic-gradient(var(--amber) 0deg 260deg, var(--line) 260deg 360deg);
+    display:flex; align-items:center; justify-content:center;
+  }
+  .donut .hole{width:26px;height:26px;border-radius:50%; background:#fff;}
+  .toggle-row{display:flex; gap:8px; margin-top:14px;}
+  .toggle-row button{
+    flex:1; border-radius:10px; padding:10px; border:1px solid var(--line); background:#fff; font-size:13px; font-weight:600;
+    transition:background .2s, color .2s;
+  }
+  .toggle-row button.active{background:var(--ink); color:#fff; border-color:var(--ink);}
+  .friend-item{display:flex; align-items:center; gap:10px; padding:8px 0; border-top:1px solid var(--line); font-size:13px;}
+  .friend-item:first-of-type{border-top:none;}
+  .friend-item .fav{width:34px;height:34px;border-radius:10px; background:#ddd; background-size:cover; flex-shrink:0;}
+  .friend-item .name{font-weight:600; flex:1;}
+  .friend-item .amt{color:var(--muted); font-size:12px;}
+  .add-btn{width:28px;height:28px; border-radius:50%; background:var(--ink); color:#fff; font-size:14px; display:flex; align-items:center; justify-content:center;}
+
+  /* ---------- CTA BANNER ---------- */
+  .cta-banner{
+    margin:120px 32px 0; border-radius:40px; padding:90px 40px; text-align:center;
+    background:
+      radial-gradient(60% 100% at 50% 0%, #f3ddb8 0%, rgba(243,221,184,0) 70%),
+      #fbfaf7;
+    border:1px solid var(--line);
+  }
+  .cta-banner h2{font-size:clamp(28px,4vw,42px); letter-spacing:-.02em; margin-bottom:24px; line-height:1.2;}
+  .cta-note{margin-top:16px; font-size:12.5px; color:var(--muted); display:flex; align-items:center; justify-content:center; gap:6px;}
+
+  /* ---------- FOOTER ---------- */
+  footer{background:var(--ink); color:#fff; margin-top:80px; padding:70px 32px 30px; position:relative; overflow:hidden;}
+  .footer-grid{display:grid; grid-template-columns:1.6fr 1fr 1fr 1fr; gap:40px; max-width:1240px; margin:0 auto;}
+  .footer-brand .logo{color:#fff; margin-bottom:16px;}
+  .footer-brand p{color:#c9bda9; font-size:13.5px; line-height:1.7; max-width:280px; margin-bottom:26px;}
+  .newsletter{display:flex; gap:8px; max-width:280px;}
+  .newsletter input{
+    flex:1; background:#332619; border:1px solid #4a3928; border-radius:10px; padding:10px 12px; color:#fff; font-size:13px;
+  }
+  .newsletter button{
+    width:38px;height:38px;border-radius:10px; background:var(--amber); color:#fff; display:flex; align-items:center; justify-content:center; flex-shrink:0;
+  }
+  .footer-col h5{font-size:13px; margin-bottom:18px; color:#fff;}
+  .footer-col ul{display:flex; flex-direction:column; gap:11px;}
+  .footer-col a{color:#c9bda9; font-size:13.5px; transition:color .2s;}
+  .footer-col a:hover{color:#fff;}
+  .footer-wordmark{
+    font-size:min(14vw,150px); font-weight:800; letter-spacing:-.03em; color:#3a2c1d;
+    text-align:right; line-height:1; margin-top:60px; user-select:none;
+  }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width:900px){
+    .nav-links{display:none;}
+    .feature-grid{grid-template-columns:1fr 1fr;}
+    .control-grid{grid-template-columns:1fr; text-align:center;}
+    .control-copy p{margin-left:auto;margin-right:auto;}
+    .check-list{align-items:center;}
+    .card-stack{margin:0 auto;}
+    .tsg-grid{grid-template-columns:1fr;}
+    .control-section{padding:60px 24px; margin:0 16px;}
+    .footer-grid{grid-template-columns:1fr 1fr; gap:30px;}
+    .hero-grid{grid-template-columns:1fr; text-align:center;}
+    .hero-copy{text-align:center;}
+    .trust-row{justify-content:center;}
+    .hero-stage{height:auto; order:-1;}
+    .hero-photo{max-width:420px; margin:0 auto;}
+  }
+  @media (max-width:560px){
+    .wrap{padding:0 20px;}
+    section{padding:70px 0;}
+    .feature-grid{grid-template-columns:1fr;}
+    .footer-grid{grid-template-columns:1fr;}
+    .section-head{flex-direction:column; align-items:flex-start;}
+  }
+
+  a:focus-visible, button:focus-visible, input:focus-visible{outline:2px solid var(--ink); outline-offset:3px;}
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important; transition:none !important;}
+  }
+</style>
+</head>
+<body>
+
+<header class="nav" id="siteNav">
+  <div class="nav-inner">
+    <div class="logo">
+      <img class="logo-mark" src="Images/LogoSantaIsabel.png" alt="Logo Santa Isabel">
+      Santa Isabel
+    </div>
+    <nav class="nav-links">
+      <a href="#home">Inicio</a>
+      <a href="#productos">Productos</a>
+      <a href="#servicios">Servicios</a>
+      <a href="#cotizador">Cotizador</a>
+      <a href="#nosotros">Nosotros</a>
+    </nav>
+    <a href="#" class="btn btn-dark">Solicitar Cotización</a>
+  </div>
+</header>
+
+<section class="hero" id="home">
+  <div class="hero-inner">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <span class="eyebrow"><span class="dot"></span> Maderería desde 2021</span>
+        <h1 class="hero-title">Madera Noble para<br>tu Próxima <span class="accent">Gran Obra</span></h1>
+
+        <div class="trust-row">
+          <div class="avatars">
+            <span class="av" style="background:linear-gradient(135deg,#c99a5b,#a9713c)"></span>
+            <span class="av" style="background:linear-gradient(135deg,#8a5a2e,#5a3a24)"></span>
+            <span class="av" style="background:linear-gradient(135deg,#d98c3f,#7d4a26)"></span>
+            <span class="av" style="background:linear-gradient(135deg,#e3bd7c,#a9713c)"></span>
+          </div>
+          Confían en nosotros <strong style="color:var(--ink)">5,000+</strong> carpinteros y constructores
+        </div>
+      </div>
+
+      <div class="hero-stage">
+        <img class="hero-photo" src="Images/Wood2.png" alt="Carpintero midiendo y marcando madera">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="productos">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Madera y Materiales,<br>Todo en un solo <span class="glyph"></span> lugar.</h2>
+      <p>Trabajamos con carpinteros, ebanistas y constructores para surtir cada proyecto con madera seleccionada, tratada y lista para usar. Calidad de origen, entrega puntual y asesoría de expertos.</p>
+    </div>
+
+    <div class="feature-grid">
+      <div class="fcard">
+        <h3>Entrega a Domicilio</h3>
+        <div class="fcard-icon">🚚</div>
+        <p>Llevamos tu pedido de tablones y materiales directo a tu taller u obra, sin demoras.</p>
+      </div>
+
+      <div class="fcard">
+        <div class="stack-mini">
+          <div class="mini-pill"><span>Corte a la Medida</span></div>
+          <div class="mini-pill"><span>Ver Catálogo</span><span class="num">›</span></div>
+          <div class="mini-pill"><span>Selección por Especie</span></div>
+        </div>
+        <div class="fcard-icon">🪚</div>
+      </div>
+
+      <div class="fcard">
+        <h3>Stock en Tiempo Real</h3>
+        <div class="fcard-icon">📦</div>
+        <p>Consulta disponibilidad de cada especie y grado antes de visitarnos o pedir.</p>
+      </div>
+
+      <div class="fcard dark">
+        <div class="phone-dots"><span></span><span></span><span></span></div>
+        <div style="margin-top:auto; text-align:center;">
+          <div class="fcard-icon" style="margin:0 auto 14px;">$</div>
+          <h3>Precios Sin Sorpresas</h3>
+          <p style="margin-top:6px;">Precio por pie tablar claro, sin cargos ocultos por corte o entrega.</p>
+          <button class="btn btn-lime" style="margin-top:16px; width:100%; justify-content:center;">Ver Lista de Precios</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="control-section" id="servicios">
+  <div class="control-grid">
+    <div class="control-copy">
+      <h2>Encuentra la Madera Perfecta para tu Proyecto</h2>
+      <p>Explora nuestro catálogo de tablones, duelas y madera en bruto. Filtra por especie, grado y tratamiento, y pide el corte exacto que necesitas para tu obra o mueble.</p>
+      <ul class="check-list">
+        <li><span class="tick">✓</span> Corte a medida en el momento</li>
+        <li><span class="tick">✓</span> Más de 12 especies disponibles</li>
+        <li><span class="tick">✓</span> Secado y tratamiento certificado</li>
+      </ul>
+      <a href="#" class="btn btn-dark">Ver Catálogo Completo</a>
+    </div>
+    <div class="card-stack">
+      <div class="stack-card sc1">
+        <div class="brand">Pino Radiata</div>
+        <div class="num">2.44m · Grado B</div>
+        <div class="foot"><span>Tablón sin cepillar<br>Uso estructural</span><span>Esp.<br>4 cm</span></div>
+      </div>
+      <div class="stack-card sc2">
+        <div class="brand">Nogal Americano</div>
+        <div class="num">1.83m · Grado A</div>
+        <div class="foot"><span>Tablón cepillado<br>Ebanistería fina</span><span>Esp.<br>3 cm</span></div>
+      </div>
+      <div class="stack-card sc3">
+        <div class="brand">Roble Rojo</div>
+        <div class="num">2.44m · Grado A</div>
+        <div class="foot"><span>Tablón cepillado<br>Muebles y pisos</span><span>Esp.<br>5 cm</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="tsg" id="cotizador">
+  <div class="wrap">
+    <h2>Cotiza. Compara. Construye.</h2>
+    <p>Arma tu pedido eligiendo especie, acabado y cantidad. Calcula el costo total antes de confirmar y agenda tu entrega o recolección.</p>
+
+    <div class="tsg-grid">
+      <div class="panel">
+        <h4>Especie de Madera</h4>
+        <div class="row-flags">
+          <div class="flag">🌲</div><div class="flag">🪵</div><div class="flag">🌳</div>
+          <div class="flag plus">+</div>
+        </div>
+        <h4 style="margin-top:22px;">Acabado</h4>
+        <div class="row-flags">
+          <div class="flag">RAW</div><div class="flag">CEP</div><div class="flag">BAR</div>
+          <div class="flag plus">+</div>
+        </div>
+      </div>
+
+      <div class="panel center-panel">
+        <div class="phone-dots"><span></span><span></span><span></span></div>
+        <div class="amt-big">$50,000.90</div>
+        <div class="mini-charts">
+          <div class="mini-chart-box">
+            <span>Consumo Mensual</span>
+            <div class="donut"><div class="hole"></div></div>
+            <div style="font-size:11px; font-weight:700; margin-top:6px;">$3,695</div>
+          </div>
+          <div class="mini-chart-box">
+            <span>Crecimiento en Pedidos</span>
+            <div class="donut" style="background:conic-gradient(#241a12 0deg 300deg, var(--line) 300deg 360deg);"><div class="hole"></div></div>
+            <div style="font-size:11px; font-weight:700; margin-top:6px;">+19.2%</div>
+          </div>
+        </div>
+        <div class="toggle-row">
+          <button class="active" data-toggle>📥 Compra</button>
+          <button data-toggle>📤 Devolución</button>
+          <button data-toggle>🔁 Cambio</button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h4 style="display:flex; justify-content:space-between; align-items:center;">Mis Proveedores <span class="add-btn">+</span></h4>
+        <div class="friend-item">
+          <div class="fav" style="background:linear-gradient(135deg,#c99a5b,#a9713c)"></div>
+          <div class="name">Aserradero El Roble</div>
+        </div>
+        <div class="friend-item">
+          <div class="fav" style="background:linear-gradient(135deg,#8a5a2e,#5a3a24)"></div>
+          <div class="name">Maderas del Norte</div>
+        </div>
+        <div class="friend-item">
+          <span class="ico drb" style="width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;">B</span>
+          <div class="name">Barnices y Selladores</div>
+          <div class="amt">$10/pieza</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="cta-banner">
+    <h2>Empieza tu Proyecto con la<br>Madera Correcta Hoy</h2>
+    <a href="#" class="btn btn-dark">Solicitar Cotización Gratis</a>
+    <div class="cta-note">🌲 Madera de origen certificado, siempre disponible</div>
+  </div>
+</div>
+
+<footer id="nosotros">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="logo">
+        <img class="logo-mark" src="Images/LogoSantaIsabelWhite.png" alt="Logo Santa Isabel">
+        Maderería Santa Isabel
+      </div>
+      <p>Tu maderería de confianza para proyectos de carpintería, ebanistería y construcción. Madera seleccionada, cortada a tu medida, entregada a tiempo.</p>
+      <div style="font-size:12px; color:#c9bda9; margin-bottom:8px;">Suscríbete a Novedades y Promociones</div>
+      <form class="newsletter" id="newsletterForm">
+        <input type="email" placeholder="Tu correo electrónico" required>
+        <button type="submit" aria-label="Suscribirse">→</button>
+      </form>
+    </div>
+    <div class="footer-col">
+      <h5>Enlaces Rápidos</h5>
+      <ul>
+        <li><a href="#home">Inicio</a></li>
+        <li><a href="#nosotros">Nosotros</a></li>
+        <li><a href="#servicios">Catálogo</a></li>
+        <li><a href="#productos">Servicios</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Nuestros Servicios</h5>
+      <ul>
+        <li><a href="#">Corte a Medida</a></li>
+        <li><a href="#">Entrega a Domicilio</a></li>
+        <li><a href="#">Tratamiento y Secado</a></li>
+        <li><a href="#">Asesoría Técnica</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Soporte</h5>
+      <ul>
+        <li><a href="#">Centro de Ayuda</a></li>
+        <li><a href="#">Aviso de Privacidad</a></li>
+        <li><a href="#">Términos y Condiciones</a></li>
+        <li><a href="#">Preguntas Frecuentes</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap footer-wordmark">STA. ISABEL</div>
+</footer>
+
+<script>
+  const nav = document.getElementById('siteNav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 12);
+  });
+
+  document.querySelectorAll('[data-toggle]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('[data-toggle]').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    });
+  });
+
+  const form = document.getElementById('newsletterForm');
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const input = form.querySelector('input');
+    const btn = form.querySelector('button');
+    const original = btn.textContent;
+    btn.textContent = '✓';
+    input.value = '';
+    setTimeout(() => btn.textContent = original, 1800);
+  });
+
+  const revealTargets = document.querySelectorAll('.fcard, .panel, .control-copy, .card-stack');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting){
+        entry.target.style.animation = 'fadeUp .6s ease both';
+        io.unobserve(entry.target);
+      }
+    });
+  }, {threshold:.15});
+  revealTargets.forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>
